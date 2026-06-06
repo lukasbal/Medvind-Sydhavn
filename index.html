@@ -194,7 +194,7 @@
 <div class="card">
   <div class="header">
     <span style="font-size:30px">🚲</span>
-    <h1>Tailwind?</h1>
+    <h1>Medvind?</h1>
   </div>
   <p class="subtitle">Er vinden med dig i dag?</p>
 
@@ -319,12 +319,12 @@
       const dot       = windVec.x * routeVec.x + windVec.y * routeVec.y;
       const component = Math.round(dot * windSpeed * 10) / 10;
 
-      const dirs = ['N','NE','E','SE','S','SW','W','NW'];
+      const dirs = ['Nord','NØ','Øst','SØ','Syd','SV','Vest','NV'];
       const windDirLabel = dirs[Math.round(windDeg / 45) % 8];
       const routeDir     = bearing(from, to);
 
       // Arrow pointing in the direction wind is blowing TO (i.e. toward the cyclist for tailwind)
-      const arrowDirs = { N:'↓', NE:'↙', E:'←', SE:'↖', S:'↑', SW:'↗', W:'→', NW:'↘' };
+      const arrowDirs = { 'Nord':'↓', 'NØ':'↙', 'Øst':'←', 'SØ':'↖', 'Syd':'↑', 'SV':'↗', 'Vest':'→', 'NV':'↘' };
       const windArrow = arrowDirs[windDirLabel];
 
       let verdict, icon, label, desc;
@@ -361,7 +361,7 @@
     const dLon = to.lon - from.lon;
     const dLat = to.lat - from.lat;
     const deg  = Math.atan2(dLon, dLat) * 180 / Math.PI;
-    const dirs = ['N','NE','E','SE','S','SW','W','NW'];
+    const dirs = ['Nord','NØ','Øst','SØ','Syd','SV','Vest','NV'];
     return dirs[Math.round(((deg % 360) + 360) % 360 / 45) % 8];
   }
 </script>
