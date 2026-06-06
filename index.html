@@ -30,163 +30,142 @@
       box-shadow: 0 4px 24px rgba(0,0,0,0.08);
     }
 
-    .header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 4px;
-    }
-
+    .header { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
     h1 { font-size: 22px; font-weight: 700; color: #111; }
     .subtitle { font-size: 14px; color: #888; margin-bottom: 24px; }
 
-    /* Tab switcher */
+    /* Tabs */
     .tabs {
-      display: flex;
-      background: #f0f4f8;
-      border-radius: 12px;
-      padding: 4px;
-      margin-bottom: 24px;
-      gap: 4px;
+      display: flex; background: #f0f4f8;
+      border-radius: 12px; padding: 4px;
+      margin-bottom: 24px; gap: 4px;
     }
-
     .tab {
-      flex: 1;
-      padding: 9px 8px;
-      border: none;
-      border-radius: 9px;
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      background: transparent;
-      color: #888;
-      transition: all 0.2s;
-      line-height: 1.3;
+      flex: 1; padding: 9px 8px; border: none; border-radius: 9px;
+      font-size: 13px; font-weight: 500; cursor: pointer;
+      background: transparent; color: #888; transition: all 0.2s; line-height: 1.3;
     }
+    .tab.active { background: white; color: #111; box-shadow: 0 1px 6px rgba(0,0,0,0.1); }
 
-    .tab.active {
-      background: white;
-      color: #111;
-      box-shadow: 0 1px 6px rgba(0,0,0,0.1);
+    /* Direction toggle */
+    .dir-toggle {
+      display: flex; background: #f0f4f8;
+      border-radius: 10px; padding: 3px; margin-bottom: 16px; gap: 3px;
     }
+    .dir-btn {
+      flex: 1; padding: 8px 6px; border: none; border-radius: 8px;
+      font-size: 13px; font-weight: 500; cursor: pointer;
+      background: transparent; color: #888; transition: all 0.2s; line-height: 1.4;
+    }
+    .dir-btn.active { background: white; color: #111; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
 
-    /* Quick route panel */
+    /* Route display */
     .quick-route {
-      background: #f7f9ff;
-      border: 1.5px solid #dde5ff;
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 20px;
+      background: #f7f9ff; border: 1.5px solid #dde5ff;
+      border-radius: 14px; padding: 14px; margin-bottom: 16px;
     }
-
-    .route-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 14px;
-      color: #444;
-    }
-
-    .route-dot {
-      width: 10px; height: 10px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
+    .route-row { display: flex; align-items: center; gap: 10px; font-size: 14px; color: #444; }
+    .route-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
     .route-dot.home   { background: #4a7cf7; }
     .route-dot.school { background: #f74a7c; }
+    .route-line { width: 2px; height: 16px; background: #dde5ff; margin-left: 4px; }
 
-    .route-line {
-      width: 2px; height: 18px;
-      background: #dde5ff;
-      margin-left: 4px;
-    }
-
-    .route-label { font-size: 11px; color: #aaa; margin-left: 20px; }
-
-    /* Custom route panel */
+    /* Custom route */
     label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: #555;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 6px;
+      display: block; font-size: 12px; font-weight: 600; color: #555;
+      text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px;
     }
-
     input[type="text"] {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1.5px solid #e0e0e0;
-      border-radius: 10px;
-      font-size: 15px;
-      color: #111;
-      background: #fafafa;
-      outline: none;
-      transition: border-color 0.2s;
-      margin-bottom: 14px;
+      width: 100%; padding: 12px 14px; border: 1.5px solid #e0e0e0;
+      border-radius: 10px; font-size: 15px; color: #111; background: #fafafa;
+      outline: none; transition: border-color 0.2s; margin-bottom: 14px;
     }
-
     input[type="text"]:focus { border-color: #4a7cf7; background: white; }
 
+    /* Buttons */
     button.check-btn {
-      width: 100%;
-      padding: 14px;
-      background: #4a7cf7;
-      color: white;
-      border: none;
-      border-radius: 12px;
-      font-size: 16px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s, transform 0.1s;
+      width: 100%; padding: 14px; background: #4a7cf7; color: white;
+      border: none; border-radius: 12px; font-size: 16px; font-weight: 600;
+      cursor: pointer; transition: background 0.2s, transform 0.1s;
     }
-
     button.check-btn:hover   { background: #3a6ce0; }
     button.check-btn:active  { transform: scale(0.98); }
     button.check-btn:disabled { background: #a0b4f0; cursor: not-allowed; }
 
-    /* Result */
-    .result {
-      margin-top: 20px;
-      border-radius: 14px;
-      padding: 18px;
-      display: none;
+    /* Trip cards */
+    .trip-section { margin-top: 20px; }
+
+    .trip-card {
+      border-radius: 14px; padding: 16px; margin-bottom: 12px;
+      border: 1.5px solid #e0e0e0; background: #fafafa;
     }
+    .trip-card.dry     { background: #e8f8f0; border-color: #6fcf97; }
+    .trip-card.light   { background: #fff8e6; border-color: #f2c94c; }
+    .trip-card.heavy   { background: #fef0f0; border-color: #eb5757; }
+    .trip-card.loading { background: #f7f9ff; border-color: #dde5ff; }
 
-    .result.tailwind  { background: #e8f8f0; border: 1.5px solid #6fcf97; }
-    .result.headwind  { background: #fef0f0; border: 1.5px solid #eb5757; }
-    .result.crosswind { background: #fff8e6; border: 1.5px solid #f2c94c; }
+    .trip-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .trip-label  { font-size: 13px; font-weight: 600; color: #555; }
+    .trip-time   { font-size: 12px; color: #aaa; }
 
-    .result-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
-    .verdict-icon  { font-size: 26px; }
-    .verdict-label { font-size: 20px; font-weight: 700; }
+    .trip-main { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .trip-icon { font-size: 28px; }
+    .trip-verdict { font-size: 18px; font-weight: 700; }
 
-    .tailwind  .verdict-label { color: #1a7a45; }
-    .headwind  .verdict-label { color: #b91c1c; }
-    .crosswind .verdict-label { color: #92600a; }
+    .dry   .trip-verdict { color: #1a7a45; }
+    .light .trip-verdict { color: #92600a; }
+    .heavy .trip-verdict { color: #b91c1c; }
 
-    .verdict-desc { font-size: 14px; line-height: 1.5; margin-bottom: 14px; }
-    .tailwind  .verdict-desc { color: #1a7a45; }
-    .headwind  .verdict-desc { color: #b91c1c; }
-    .crosswind .verdict-desc { color: #92600a; }
+    .trip-desc { font-size: 13px; line-height: 1.5; margin-bottom: 10px; }
+    .dry   .trip-desc { color: #1a7a45; }
+    .light .trip-desc { color: #92600a; }
+    .heavy .trip-desc { color: #b91c1c; }
 
-    .stats { display: flex; flex-wrap: wrap; gap: 8px; }
-    .stat {
+    .trip-stats { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .trip-stat {
       font-size: 12px; color: #555;
-      background: rgba(255,255,255,0.7);
-      border-radius: 6px; padding: 4px 10px;
+      background: rgba(255,255,255,0.75);
+      border-radius: 6px; padding: 3px 9px;
     }
 
+    /* Rejseplan button */
+    .rejseplan-btn {
+      width: 100%; padding: 11px; background: #1a1a2e; color: white;
+      border: none; border-radius: 10px; font-size: 14px; font-weight: 600;
+      cursor: pointer; transition: background 0.2s;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .rejseplan-btn:hover { background: #2a2a4e; }
+
+    /* Wind section inside trip */
+    .wind-row {
+      display: flex; align-items: center; gap: 8px;
+      padding-top: 8px; border-top: 1px solid rgba(0,0,0,0.06);
+      margin-top: 4px;
+    }
+    .wind-verdict { font-size: 13px; font-weight: 600; }
+    .wind-detail  { font-size: 12px; color: #777; }
+
+    /* Hour timeline */
+    .hours { display: flex; gap: 4px; margin-bottom: 10px; flex-wrap: wrap; }
+    .hour-pill {
+      font-size: 11px; padding: 3px 7px; border-radius: 20px;
+      font-weight: 500; white-space: nowrap;
+    }
+    .hour-dry   { background: #e8f8f0; color: #1a7a45; }
+    .hour-light { background: #fff8e6; color: #92600a; }
+    .hour-heavy { background: #fef0f0; color: #b91c1c; }
+
+    /* "Venter" indicator */
+    .wait-msg { font-size: 13px; color: #888; font-style: italic; }
+
+    /* Errors */
     .error {
       margin-top: 16px; font-size: 13px; color: #b91c1c;
-      background: #fef0f0; border-radius: 8px;
-      padding: 10px 14px; display: none;
+      background: #fef0f0; border-radius: 8px; padding: 10px 14px; display: none;
     }
 
     .attribution { margin-top: 18px; font-size: 11px; color: #ccc; text-align: center; }
-
     .hidden { display: none; }
   </style>
 </head>
@@ -196,28 +175,35 @@
     <span style="font-size:30px">🚲</span>
     <h1>Medvind?</h1>
   </div>
-  <p class="subtitle">Er vinden med dig i dag?</p>
+  <p class="subtitle">Er vinden med dig — og bliver du tør?</p>
 
   <!-- Tab switcher -->
   <div class="tabs">
-    <button class="tab active" onclick="switchTab('school')">🏠 → 🏫<br>Hjem til skole</button>
+    <button class="tab active" onclick="switchTab('school')">🏠 ↔ 🏫<br>Min rute</button>
     <button class="tab" onclick="switchTab('custom')">📍 → 📍<br>Anden rute</button>
   </div>
 
   <!-- School route panel -->
   <div id="panel-school">
-    <div class="quick-route">
+    <div class="quick-route" id="route-display">
       <div class="route-row">
         <div class="route-dot home"></div>
-        <span id="display-home">Your home address</span>
+        <span id="display-from">–</span>
       </div>
       <div class="route-line" style="margin-left:4px;"></div>
       <div class="route-row">
         <div class="route-dot school"></div>
-        <span id="display-school">Your school address</span>
+        <span id="display-to">–</span>
       </div>
     </div>
-    <button class="check-btn" id="btn-school" onclick="checkWind('school')">Tjek vinden 💨</button>
+
+    <!-- Direction toggle -->
+    <div class="dir-toggle">
+      <button class="dir-btn active" id="dir-to" onclick="setDirection('to')">🏠 → 🏫<br>Til skole</button>
+      <button class="dir-btn" id="dir-from" onclick="setDirection('from')">🏫 → 🏠<br>Hjem igen</button>
+    </div>
+
+    <button class="check-btn" id="btn-school" onclick="checkRoute('school')">Tjek vejret 🌤️</button>
   </div>
 
   <!-- Custom route panel -->
@@ -226,36 +212,44 @@
     <input type="text" id="origin" placeholder="f.eks. Nørrebro, København" />
     <label for="destination">Til</label>
     <input type="text" id="destination" placeholder="f.eks. Amager Strand" />
-    <button class="check-btn" id="btn-custom" onclick="checkWind('custom')">Tjek vinden 💨</button>
+    <button class="check-btn" id="btn-custom" onclick="checkRoute('custom')">Tjek vejret 🌤️</button>
   </div>
 
   <div class="error" id="error"></div>
+  <div id="results" class="trip-section"></div>
 
-  <div class="result" id="result">
-    <div class="result-header">
-      <span class="verdict-icon" id="rIcon"></span>
-      <span class="verdict-label" id="rLabel"></span>
-    </div>
-    <p class="verdict-desc" id="rDesc"></p>
-    <div class="stats">
-      <span class="stat" id="sStat"></span>
-      <span class="stat" id="dStat"></span>
-      <span class="stat" id="cStat"></span>
-    </div>
-  </div>
-
-  <p class="attribution">Weather: Open-Meteo · DMI HARMONIE model</p>
+  <p class="attribution">Vejrdata: Open-Meteo · DMI HARMONIE model</p>
 </div>
 
 <script>
-  // ─────────────────────────────────────────────
-  // ✏️  EDIT THESE TWO LINES WITH YOUR ADDRESSES
   const HOME_ADDRESS   = "Ernst Kapers Vej 1, Sydhavn, Copenhagen";
   const SCHOOL_ADDRESS = "Jagtvej 155, Copenhagen";
-  // ─────────────────────────────────────────────
 
-  document.getElementById('display-home').textContent   = HOME_ADDRESS;
-  document.getElementById('display-school').textContent = SCHOOL_ADDRESS;
+  // Cycling windows: [startHour, endHour] (inclusive)
+  const MORNING_WINDOW   = [8, 9];   // 08:00–09:15
+  const AFTERNOON_WINDOW = [16, 18]; // 16:45–18:00
+
+  // Rejseplanen deep link: Sydhavn St. → Universitetsparken
+  const REJSEPLAN_URL = "https://www.rejseplanen.dk/bin/query.exe/mn?S=Sydhavn+St.&Z=Universitetsparken&start=1";
+
+  let direction = 'to'; // 'to' = home→school, 'from' = school→home
+
+  function setDirection(dir) {
+    direction = dir;
+    document.getElementById('dir-to').classList.toggle('active', dir === 'to');
+    document.getElementById('dir-from').classList.toggle('active', dir === 'from');
+    updateRouteDisplay();
+    document.getElementById('results').innerHTML = '';
+    document.getElementById('error').style.display = 'none';
+  }
+
+  function updateRouteDisplay() {
+    const from = direction === 'to' ? 'Ernst Kapers Vej 1, Sydhavn' : 'Jagtvej 155, NBI';
+    const to   = direction === 'to' ? 'Jagtvej 155, NBI' : 'Ernst Kapers Vej 1, Sydhavn';
+    document.getElementById('display-from').textContent = from;
+    document.getElementById('display-to').textContent   = to;
+  }
+  updateRouteDisplay();
 
   function switchTab(tab) {
     document.querySelectorAll('.tab').forEach((t, i) => {
@@ -263,106 +257,197 @@
     });
     document.getElementById('panel-school').classList.toggle('hidden', tab !== 'school');
     document.getElementById('panel-custom').classList.toggle('hidden', tab !== 'custom');
-    document.getElementById('result').style.display = 'none';
-    document.getElementById('error').style.display  = 'none';
+    document.getElementById('results').innerHTML = '';
+    document.getElementById('error').style.display = 'none';
   }
 
   async function geocode(place) {
     const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(place)}&format=json&limit=1`;
-    const r = await fetch(url, { headers: { 'Accept-Language': 'en' } });
+    const r = await fetch(url, { headers: { 'Accept-Language': 'da' } });
     const d = await r.json();
-    if (!d.length) throw new Error(`Could not find "${place}" — try being more specific`);
+    if (!d.length) throw new Error(`Kunne ikke finde "${place}" — prøv at være mere specifik`);
     return { lat: parseFloat(d[0].lat), lon: parseFloat(d[0].lon) };
   }
 
-  async function checkWind(mode) {
-    const error  = document.getElementById('error');
-    const result = document.getElementById('result');
-    const btn    = document.getElementById(mode === 'school' ? 'btn-school' : 'btn-custom');
+  async function checkRoute(mode) {
+    const error   = document.getElementById('error');
+    const results = document.getElementById('results');
+    const btn     = document.getElementById(mode === 'school' ? 'btn-school' : 'btn-custom');
 
-    error.style.display  = 'none';
-    result.style.display = 'none';
+    error.style.display = 'none';
+    results.innerHTML   = '<div class="trip-card loading"><p class="wait-msg">Henter vejrdata fra DMI...</p></div>';
 
     let fromStr, toStr;
     if (mode === 'school') {
-      fromStr = HOME_ADDRESS;
-      toStr   = SCHOOL_ADDRESS;
+      fromStr = direction === 'to' ? HOME_ADDRESS : SCHOOL_ADDRESS;
+      toStr   = direction === 'to' ? SCHOOL_ADDRESS : HOME_ADDRESS;
     } else {
       fromStr = document.getElementById('origin').value.trim();
       toStr   = document.getElementById('destination').value.trim();
       if (!fromStr || !toStr) {
         error.textContent   = 'Indtast venligst begge adresser.';
         error.style.display = 'block';
+        results.innerHTML   = '';
         return;
       }
     }
 
-    btn.textContent = 'Tjekker...';
+    btn.textContent = 'Henter...';
     btn.disabled    = true;
 
     try {
       const [from, to] = await Promise.all([geocode(fromStr), geocode(toStr)]);
 
+      // Fetch hourly forecast: precipitation, weather code, wind, temperature
+      const wx = await fetch(
+        `https://api.open-meteo.com/v1/forecast` +
+        `?latitude=${from.lat}&longitude=${from.lon}` +
+        `&hourly=precipitation,weathercode,windspeed_10m,winddirection_10m,temperature_2m` +
+        `&current=temperature_2m,windspeed_10m,winddirection_10m,weathercode,precipitation` +
+        `&wind_speed_unit=kmh&models=dmi_seamless&forecast_days=1`
+      );
+      const wd = await wx.json();
+
+      // Build hour map
+      const hourData = {};
+      wd.hourly.time.forEach((t, i) => {
+        const h = new Date(t).getHours();
+        hourData[h] = {
+          precip:   wd.hourly.precipitation[i],
+          wcode:    wd.hourly.weathercode[i],
+          wind:     wd.hourly.windspeed_10m[i],
+          windDir:  wd.hourly.winddirection_10m[i],
+          temp:     wd.hourly.temperature_2m[i],
+        };
+      });
+
+      // Route bearing for wind calculation
       const dLat = to.lat - from.lat;
       const dLon = to.lon - from.lon;
-      const mag  = Math.sqrt(dLat * dLat + dLon * dLon);
-      const routeVec = { x: dLon / mag, y: dLat / mag };
+      const mag  = Math.sqrt(dLat*dLat + dLon*dLon);
+      const routeVec = { x: dLon/mag, y: dLat/mag };
 
-      const wx = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${from.lat}&longitude=${from.lon}&current=wind_speed_10m,wind_direction_10m&wind_speed_unit=kmh&models=dmi_seamless`);
-      const wd = await wx.json();
-      const windDeg   = wd.current.wind_direction_10m;
-      const windSpeed = wd.current.wind_speed_10m;
+      // Decide which window to show
+      const now = new Date();
+      const nowH = now.getHours();
 
-      const windRad = (270 - windDeg) * Math.PI / 180;
-      const windVec = { x: Math.cos(windRad), y: Math.sin(windRad) };
+      let html = '';
 
-      const dot       = windVec.x * routeVec.x + windVec.y * routeVec.y;
-      const component = Math.round(dot * windSpeed * 10) / 10;
-
-      const dirs = ['Nord','NØ','Øst','SØ','Syd','SV','Vest','NV'];
-      const windDirLabel = dirs[Math.round(windDeg / 45) % 8];
-      const routeDir     = bearing(from, to);
-
-      // Arrow pointing in the direction wind is blowing TO (i.e. toward the cyclist for tailwind)
-      const arrowDirs = { 'Nord':'↓', 'NØ':'↙', 'Øst':'←', 'SØ':'↖', 'Syd':'↑', 'SV':'↗', 'Vest':'→', 'NV':'↘' };
-      const windArrow = arrowDirs[windDirLabel];
-
-      let verdict, icon, label, desc;
-      if (component > 1) {
-        verdict = 'tailwind'; icon = windArrow; label = 'Medvind!';
-        desc = `Vinden fra ${windDirLabel} skubber dig fremad — nyd ${Math.abs(component)} km/h gratis fart!`;
-      } else if (component < -1) {
-        verdict = 'headwind'; icon = windArrow; label = 'Modvind';
-        desc = `${Math.abs(component)} km/h vind fra ${windDirLabel} blæser imod dig. Tryk på pedalerne!`;
+      if (mode === 'school') {
+        // Show the relevant window based on direction
+        const window = direction === 'to' ? MORNING_WINDOW : AFTERNOON_WINDOW;
+        const label  = direction === 'to' ? 'Morgentur til skole' : 'Hjemtur fra skole';
+        const windowLabel = direction === 'to' ? '08:00–09:15' : '16:45–18:00';
+        html = buildTripCard(hourData, routeVec, window[0], window[1], label, windowLabel, true);
       } else {
-        verdict = 'crosswind'; icon = windArrow; label = 'Sidevind';
-        desc = `Vinden fra ${windDirLabel} blæser mest sideværts — hverken til hjælp eller besvær.`;
+        // Custom: show current conditions as one card
+        const window = [nowH, nowH + 1];
+        html = buildTripCard(hourData, routeVec, window[0], window[1], 'Din rute nu', 'Nuværende', true);
       }
 
-      result.className = `result ${verdict}`;
-      document.getElementById('rIcon').textContent  = icon;
-      document.getElementById('rLabel').textContent = label;
-      document.getElementById('rDesc').textContent  = desc;
-      document.getElementById('sStat').textContent  = `💨 ${Math.round(windSpeed)} km/h fra ${windDirLabel}`;
-      document.getElementById('dStat').textContent  = `🗺️ Ruten går mod ${routeDir}`;
-      document.getElementById('cStat').textContent  = `${component > 0 ? '+' : ''}${component} km/h på din rute`;
-      result.style.display = 'block';
+      results.innerHTML = html;
 
     } catch(e) {
-      error.textContent   = e.message || 'Noget gik galt. Tjek adresserne og prøv igen.';
+      error.textContent   = e.message || 'Noget gik galt. Prøv igen.';
       error.style.display = 'block';
+      results.innerHTML   = '';
     }
 
-    btn.textContent = 'Tjek vinden 💨';
+    btn.textContent = 'Tjek vejret 🌤️';
     btn.disabled    = false;
   }
 
-  function bearing(from, to) {
-    const dLon = to.lon - from.lon;
-    const dLat = to.lat - from.lat;
-    const deg  = Math.atan2(dLon, dLat) * 180 / Math.PI;
+  function buildTripCard(hourData, routeVec, startH, endH, label, windowLabel, showRejseplan) {
+    const hours = [];
+    for (let h = startH; h <= endH; h++) {
+      if (hourData[h]) hours.push({ h, ...hourData[h] });
+    }
+    if (!hours.length) return '<div class="trip-card"><p class="wait-msg">Ingen data for dette tidsrum.</p></div>';
+
+    const maxPrecip = Math.max(...hours.map(h => h.precip));
+    const avgWind   = hours.reduce((s, h) => s + h.wind, 0) / hours.length;
+    const avgTemp   = hours.reduce((s, h) => s + h.temp, 0) / hours.length;
+
+    // Pick representative wind direction (first hour)
+    const windDeg = hours[0].windDir;
+    const windRad = (270 - windDeg) * Math.PI / 180;
+    const windVec = { x: Math.cos(windRad), y: Math.sin(windRad) };
+    const dot     = windVec.x * routeVec.x + windVec.y * routeVec.y;
+    const windComp = Math.round(dot * avgWind * 10) / 10;
+
     const dirs = ['Nord','NØ','Øst','SØ','Syd','SV','Vest','NV'];
-    return dirs[Math.round(((deg % 360) + 360) % 360 / 45) % 8];
+    const windDirLabel = dirs[Math.round(windDeg / 45) % 8];
+    const arrowMap = { 'Nord':'↓','NØ':'↙','Øst':'←','SØ':'↖','Syd':'↑','SV':'↗','Vest':'→','NV':'↘' };
+    const windArrow = arrowMap[windDirLabel];
+
+    // Rain verdict
+    let rainClass, rainIcon, rainVerdict, rainDesc;
+    if (maxPrecip === 0) {
+      rainClass = 'dry'; rainIcon = '☀️'; rainVerdict = 'Tørt vejr!';
+      rainDesc = 'Ingen regn ventet i dit cykelvindue — hop på cyklen!';
+    } else if (maxPrecip < 0.5) {
+      rainClass = 'light'; rainIcon = '🌦️'; rainVerdict = 'Let regn mulig';
+      rainDesc = `Op til ${maxPrecip.toFixed(1)} mm — måske tag en regnjakke med.`;
+    } else {
+      rainClass = 'heavy'; rainIcon = '🌧️'; rainVerdict = 'Regn på vej!';
+      rainDesc = `Op til ${maxPrecip.toFixed(1)} mm — overvej toget.`;
+    }
+
+    // Wind verdict
+    let windLabel, windColor;
+    if (windComp > 1)       { windLabel = `${windArrow} Medvind +${windComp} km/h`; windColor = '#1a7a45'; }
+    else if (windComp < -1) { windLabel = `${windArrow} Modvind ${windComp} km/h`;  windColor = '#b91c1c'; }
+    else                    { windLabel = `${windArrow} Sidevind`;                   windColor = '#92600a'; }
+
+    // Hour pills
+    const pillsHtml = hours.map(({ h, precip }) => {
+      const cls = precip === 0 ? 'hour-dry' : precip < 0.5 ? 'hour-light' : 'hour-heavy';
+      const icon = precip === 0 ? '☀️' : precip < 0.5 ? '🌦️' : '🌧️';
+      return `<span class="hour-pill ${cls}">${h.toString().padStart(2,'0')}:00 ${icon} ${precip.toFixed(1)}mm</span>`;
+    }).join('');
+
+    // "When does it stop?" message
+    let stopMsg = '';
+    const rainyHours = hours.filter(h => h.precip > 0);
+    const dryHours   = hours.filter(h => h.precip === 0);
+    if (rainyHours.length > 0 && dryHours.length > 0) {
+      const firstDry = dryHours[0].h;
+      stopMsg = `<p style="font-size:12px;color:#666;margin-top:6px;">🕐 Holder op omkring kl. ${firstDry.toString().padStart(2,'0')}:00 — vent lidt?</p>`;
+    }
+
+    // Rejseplanen button
+    const rejseBtn = (showRejseplan && maxPrecip >= 0.5) ? `
+      <button class="rejseplan-btn" onclick="openRejseplan()">
+        🚆 Åbn Rejseplanen — Sydhavn → Universitetsparken
+      </button>` : '';
+
+    return `
+      <div class="trip-card ${rainClass}">
+        <div class="trip-header">
+          <span class="trip-label">${label}</span>
+          <span class="trip-time">${windowLabel}</span>
+        </div>
+        <div class="trip-main">
+          <span class="trip-icon">${rainIcon}</span>
+          <span class="trip-verdict">${rainVerdict}</span>
+        </div>
+        <p class="trip-desc">${rainDesc}</p>
+        <div class="hours">${pillsHtml}</div>
+        ${stopMsg}
+        <div class="trip-stats">
+          <span class="trip-stat">🌡️ ${Math.round(avgTemp)}°C</span>
+          <span class="trip-stat">💨 ${Math.round(avgWind)} km/h</span>
+        </div>
+        <div class="wind-row">
+          <span class="wind-verdict" style="color:${windColor}">${windLabel}</span>
+          <span class="wind-detail">fra ${windDirLabel}</span>
+        </div>
+        ${rejseBtn}
+      </div>`;
+  }
+
+  function openRejseplan() {
+    window.open(REJSEPLAN_URL, '_blank');
   }
 </script>
 </body>
