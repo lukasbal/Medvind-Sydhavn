@@ -1,12 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="da">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Tailwind?" />
-  <title>Tailwind? 🚲</title>
+  <meta name="apple-mobile-web-app-title" content="Medvind?" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <title>Medvind? 🚲</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -195,12 +196,12 @@
     <span style="font-size:30px">🚲</span>
     <h1>Tailwind?</h1>
   </div>
-  <p class="subtitle">Is the wind with you today?</p>
+  <p class="subtitle">Er vinden med dig i dag?</p>
 
   <!-- Tab switcher -->
   <div class="tabs">
-    <button class="tab active" onclick="switchTab('school')">🏠 → 🏫<br>Home to school</button>
-    <button class="tab" onclick="switchTab('custom')">📍 → 📍<br>Custom route</button>
+    <button class="tab active" onclick="switchTab('school')">🏠 → 🏫<br>Hjem til skole</button>
+    <button class="tab" onclick="switchTab('custom')">📍 → 📍<br>Anden rute</button>
   </div>
 
   <!-- School route panel -->
@@ -216,16 +217,16 @@
         <span id="display-school">Your school address</span>
       </div>
     </div>
-    <button class="check-btn" id="btn-school" onclick="checkWind('school')">Check the wind 💨</button>
+    <button class="check-btn" id="btn-school" onclick="checkWind('school')">Tjek vinden 💨</button>
   </div>
 
   <!-- Custom route panel -->
   <div id="panel-custom" class="hidden">
-    <label for="origin">From</label>
-    <input type="text" id="origin" placeholder="e.g. Nørrebro, Copenhagen" />
-    <label for="destination">To</label>
-    <input type="text" id="destination" placeholder="e.g. Amager Strand" />
-    <button class="check-btn" id="btn-custom" onclick="checkWind('custom')">Check the wind 💨</button>
+    <label for="origin">Fra</label>
+    <input type="text" id="origin" placeholder="f.eks. Nørrebro, København" />
+    <label for="destination">Til</label>
+    <input type="text" id="destination" placeholder="f.eks. Amager Strand" />
+    <button class="check-btn" id="btn-custom" onclick="checkWind('custom')">Tjek vinden 💨</button>
   </div>
 
   <div class="error" id="error"></div>
@@ -290,13 +291,13 @@
       fromStr = document.getElementById('origin').value.trim();
       toStr   = document.getElementById('destination').value.trim();
       if (!fromStr || !toStr) {
-        error.textContent   = 'Please enter both addresses.';
+        error.textContent   = 'Indtast venligst begge adresser.';
         error.style.display = 'block';
         return;
       }
     }
 
-    btn.textContent = 'Checking...';
+    btn.textContent = 'Tjekker...';
     btn.disabled    = true;
 
     try {
@@ -322,33 +323,37 @@
       const windDirLabel = dirs[Math.round(windDeg / 45) % 8];
       const routeDir     = bearing(from, to);
 
+      // Arrow pointing in the direction wind is blowing TO (i.e. toward the cyclist for tailwind)
+      const arrowDirs = { N:'↓', NE:'↙', E:'←', SE:'↖', S:'↑', SW:'↗', W:'→', NW:'↘' };
+      const windArrow = arrowDirs[windDirLabel];
+
       let verdict, icon, label, desc;
       if (component > 1) {
-        verdict = 'tailwind'; icon = '✅'; label = 'Tailwind!';
-        desc = `The wind from ${windDirLabel} is pushing you — enjoy ${Math.abs(component)} km/h of free speed!`;
+        verdict = 'tailwind'; icon = windArrow; label = 'Medvind!';
+        desc = `Vinden fra ${windDirLabel} skubber dig fremad — nyd ${Math.abs(component)} km/h gratis fart!`;
       } else if (component < -1) {
-        verdict = 'headwind'; icon = '😬'; label = 'Headwind';
-        desc = `${Math.abs(component)} km/h of wind from ${windDirLabel} is in your face today. Power through!`;
+        verdict = 'headwind'; icon = windArrow; label = 'Modvind';
+        desc = `${Math.abs(component)} km/h vind fra ${windDirLabel} blæser imod dig. Tryk på pedalerne!`;
       } else {
-        verdict = 'crosswind'; icon = '😐'; label = 'Crosswind';
-        desc = `Wind from ${windDirLabel} is mostly sideways — not helping, but not hurting much either.`;
+        verdict = 'crosswind'; icon = windArrow; label = 'Sidevind';
+        desc = `Vinden fra ${windDirLabel} blæser mest sideværts — hverken til hjælp eller besvær.`;
       }
 
       result.className = `result ${verdict}`;
       document.getElementById('rIcon').textContent  = icon;
       document.getElementById('rLabel').textContent = label;
       document.getElementById('rDesc').textContent  = desc;
-      document.getElementById('sStat').textContent  = `💨 ${Math.round(windSpeed)} km/h from ${windDirLabel}`;
-      document.getElementById('dStat').textContent  = `🗺️ Route heads ${routeDir}`;
-      document.getElementById('cStat').textContent  = `${component > 0 ? '+' : ''}${component} km/h on your route`;
+      document.getElementById('sStat').textContent  = `💨 ${Math.round(windSpeed)} km/h fra ${windDirLabel}`;
+      document.getElementById('dStat').textContent  = `🗺️ Ruten går mod ${routeDir}`;
+      document.getElementById('cStat').textContent  = `${component > 0 ? '+' : ''}${component} km/h på din rute`;
       result.style.display = 'block';
 
     } catch(e) {
-      error.textContent   = e.message || 'Something went wrong. Check addresses and try again.';
+      error.textContent   = e.message || 'Noget gik galt. Tjek adresserne og prøv igen.';
       error.style.display = 'block';
     }
 
-    btn.textContent = 'Check the wind 💨';
+    btn.textContent = 'Tjek vinden 💨';
     btn.disabled    = false;
   }
 
